@@ -1,4 +1,4 @@
-### string.other.math.tex, string.other.math.latex, string.other.math.block.environment.latex
+### Enviroment: string.other.math.tex, string.other.math.latex, string.other.math.block.environment.latex
 
     a             ➔   \alpha
     b             ➔   \beta
@@ -131,7 +131,7 @@
 
 
 
-### scope: text.tex.latex
+### Enviroment: text.tex.latex
 
     it            ➔   \textit{•}•
     bf            ➔   \textbf{•}•
