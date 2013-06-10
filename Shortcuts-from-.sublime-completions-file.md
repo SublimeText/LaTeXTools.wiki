@@ -117,16 +117,6 @@
     fra           ➔   \frac{•}{•}•
     stack         ➔   \stackrel{•}{•}•
 
-    lp            ➔   \left( • \right) •
-    lb            ➔   \left[ • \right] •
-    lbr           ➔   \left{ • \right}
-    fr            ➔   \frac
-    fra           ➔   \frac{•}{•}•
-    stack         ➔   \stackrel{•}{•}•
-
-
-
-
 
 
 
