@@ -1,12 +1,12 @@
 ### Scope: "string.other.math.tex, string.other.math.latex, string.other.math.block.environment.latex"
 
-
 ```raw
 a                     ➔    \alpha
 b                     ➔    \beta
 g                     ➔    \gamma
 d                     ➔    \delta
 delta                 ➔    partial
+/partial              ➔    delta
 e                     ➔    \epsilon
 epsilon               ➔    varepsilon
 varepsilon            ➔    epsilon
@@ -36,7 +36,7 @@ v                     ➔    \digamma
 G                     ➔    \Gamma
 D                     ➔    \Delta
 Q                     ➔    \Theta
-L                     ➔    \LambDa
+L                     ➔    \Lambda
 X                     ➔    \Xi
 P                     ➔    \Pi
 S                     ➔    \Sigma
@@ -45,8 +45,8 @@ Y                     ➔    \Psi
 W                     ➔    \Omega
 
 0                     ➔    \emptyset
-V                     ➔    \foraLl
-E                     ➔    \exisTs
+V                     ➔    \forall
+E                     ➔    \exists
 sm                    ➔    \setminus
 ld                    ➔    \ldots
 cd                    ➔    \cdot
@@ -83,20 +83,20 @@ preccurlyeq           ➔    prod
 lar                   ➔    \leftarrow
 leftarrow             ➔    longleftarrow
 longleftarrow         ➔    leftarrow
-Lar                   ➔    \LeFtarrow
-Leftarrow             ➔    longleftarrow
-Longleftarrow         ➔    leftarrow
+Lar                   ➔    \Leftarrow
+Leftarrow             ➔    Longleftarrow
+Longleftarrow         ➔    Leftarrow
 rar                   ➔    \rightarrow
 rightarrow            ➔    longrightarrow
 longrightarrow        ➔    rightarrow
-Rar                   ➔    \RiGhtarrow
-Rightarrow            ➔    longrightarrow
-Longrightarrow        ➔    rightarrow
+Rar                   ➔    \Rightarrow
+Rightarrow            ➔    Longrightarrow
+Longrightarrow        ➔    Rightarrow
 lr                    ➔    \leftrightarrow
-Lr                    ➔    \LefTrightarrow
+Lr                    ➔    \Leftrightarrow
 iff                   ➔    \Leftrightarrow
-Leftrightarrow        ➔    longleftrightarrow
-LongleftrightaRrow    ➔    leftrightarrow
+Leftrightarrow        ➔    Longleftrightarrow
+Longleftrightarrow    ➔    Leftrightarrow
 up                    ➔    \uparrow
 do                    ➔    \downarrow
 
@@ -117,8 +117,6 @@ stack                 ➔    \stackrel{$1}{$2}$0
 
 sp                    ➔    \begin{split}\n$0\n\end{split}\n
 ```
-
-
 
 
 ### Scope: "text.tex.latex"
