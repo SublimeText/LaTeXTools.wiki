@@ -1,145 +1,155 @@
-### Enviroment: string.other.math.tex, string.other.math.latex, string.other.math.block.environment.latex
-
-    a             ➔   \alpha
-    b             ➔   \beta
-    g             ➔   \gamma
-    d             ➔   \delta
-    delta         ➔   partial
-    e             ➔   \epsilon
-    epsilon       ➔   varepsilon
-        /* toggle the two! */
-    varepsilon    ➔   epsilon
-    z             ➔   \zeta
-    h             ➔   \eta
-    q             ➔   \theta
-        /* toggle the two! */
-    \theta        ➔   \vartheta
-    \vartheta     ➔   \theta
-    i             ➔   \iota
-    k             ➔   \kappa
-    l             ➔   \lambda
-    m             ➔   \mu
-    n             ➔   \nu
-    x             ➔   \xi
-    p             ➔   \pi
-    r             ➔   \rho
-    s             ➔   \sigma
-    t             ➔   \tau
-    u             ➔   \upsilon
-    f             ➔   \phi
-        /* toggle the two! */
-    \phi          ➔   \varphi
-    \varphi       ➔   \phi
-    c             ➔   \chi
-    y             ➔   \psi
-    w             ➔   \omega
-    v             ➔   \digamma
-    G             ➔   \Gamma
-    D             ➔   \Delta
-    Q             ➔   \Theta
-    L             ➔   \Lambda
-    X             ➔   \Xi
-    P             ➔   \Pi
-    S             ➔   \Sigma
-    F             ➔   \Phi
-    Y             ➔   \Psi
-    W             ➔   \Omega
-
-    0             ➔   \emptyset
-    V             ➔   \forall
-    E             ➔   \exists
-    sm            ➔   \setminus
-    ld            ➔   \ldots
-    cd            ➔   \cdot
-    cdot          ➔   cdots
-    cdots         ➔   cdot
-
-    la            ➔   \langle
-    ra            ➔   \rangle
-    cu            ➔   \cup
-    ca            ➔   \cap
-    bcu           ➔   \bigcup
-    bca           ➔   \bigcap
-
-    in            ➔   \int
-    int           ➔   infty
-    infty         ➔   int
-
-    su            ➔   \sum
-    sum           ➔   sup
-    sup           ➔   succ
-    succ          ➔   succeq
-    succeq        ➔   succcurlyeq
-    succcurlyeq   ➔   sum
-
-    qd            ➔   \quad
-    qqd           ➔   \qquad
-
-    pr            ➔   \prod
-    prod          ➔   prec
-    prec          ➔   preceq
-    preceq        ➔   preccurlyeq
-    preccurlyeq   ➔   prod
-
-    it            ➔   \mathit{•}•
-    bf            ➔   \mathbf{•}•
-    bb            ➔   \mathbb{•}•
-    rm            ➔   \mathrm{•}•
-    sf            ➔   \mathsf{•}•
-    cal           ➔   \mathcal
-    mathcal       ➔   mathcal{•}•
+### Scope: "string.other.math.tex, string.other.math.latex, string.other.math.block.environment.latex"
 
 
-    lar                  ➔   \leftarrow
-    leftarrow            ➔   longleftarrow
-    longleftarrow        ➔   leftarrow
-    Lar                  ➔   \Leftarrow
-    Leftarrow            ➔   Longleftarrow
-    Longleftarrow        ➔   Leftarrow
-    rar                  ➔   \rightarrow
-    rightarrow           ➔   longrightarrow
-    longrightarrow       ➔   rightarrow
-    Rar                  ➔   \Rightarrow
-    Rightarrow           ➔   Longrightarrow
-    Longrightarrow       ➔   Rightarrow
-    lr                   ➔   \leftrightarrow
-    Lr                   ➔   \Leftrightarrow
-    iff                  ➔   \Leftrightarrow
-    Leftrightarrow       ➔   Longleftrightarrow
-    Longleftrightarrow   ➔   Leftrightarrow
-    up                   ➔   \uparrow
-    do                   ➔   \downarrow
+```raw
+a                     ➔    \alpha
+b                     ➔    \beta
+g                     ➔    \gamma
+d                     ➔    \delta
+delta                 ➔    partial
+e                     ➔    \epsilon
+epsilon               ➔    varepsilon
+varepsilon            ➔    epsilon
+z                     ➔    \zeta
+h                     ➔    \eta
+q                     ➔    \theta
+\theta                ➔    \vartheta
+\vartheta             ➔    \theta
+i                     ➔    \iota
+k                     ➔    \kappa
+l                     ➔    \lambda
+m                     ➔    \mu
+n                     ➔    \nu
+x                     ➔    \xi
+p                     ➔    \pi
+r                     ➔    \rho
+s                     ➔    \sigma
+t                     ➔    \tau
+u                     ➔    \upsilon
+f                     ➔    \phi
+\phi                  ➔    \varphi
+\varphi               ➔    \phi
+c                     ➔    \chi
+y                     ➔    \psi
+w                     ➔    \omega
+v                     ➔    \digamma
+G                     ➔    \GammA
+D                     ➔    \DeltA
+Q                     ➔    \ThetA
+L                     ➔    \LambDa
+X                     ➔    \Xi
+P                     ➔    \Pi
+S                     ➔    \SigmA
+F                     ➔    \Phi
+Y                     ➔    \Psi
+W                     ➔    \OmegA
 
-    lp            ➔   \left( • \right) •
-    lb            ➔   \left[ • \right] •
-    lbr           ➔   \left{ • \right}
-    fr            ➔   \frac
-    fra           ➔   \frac{•}{•}•
-    stack         ➔   \stackrel{•}{•}•
+0                     ➔    \emptyset
+V                     ➔    \foraLl
+E                     ➔    \exisTs
+sm                    ➔    \setminus
+ld                    ➔    \ldots
+cd                    ➔    \cdot
+cdot                  ➔    cdots
+cdots                 ➔    cdot
+
+la                    ➔    \langle
+ra                    ➔    \rangle
+cu                    ➔    \cup
+ca                    ➔    \cap
+bcu                   ➔    \bigcup
+bca                   ➔    \bigcap
+
+in                    ➔    \int
+int                   ➔    infty
+infty                 ➔    int
+
+su                    ➔    \sum
+sum                   ➔    sup
+sup                   ➔    succ
+succ                  ➔    succeq
+succeq                ➔    succcurlyeq
+succcurlyeq           ➔    sum
+
+qd                    ➔    \quad
+qqd                   ➔    \qquad
+
+pr                    ➔    \prod
+prod                  ➔    prec
+prec                  ➔    preceq
+preceq                ➔    preccurlyeq
+preccurlyeq           ➔    prod
+
+lar                   ➔    \leftarrow
+leftarrow             ➔    longleftarrow
+longleftarrow         ➔    leftarrow
+Lar                   ➔    \LeFtarrow
+Leftarrow             ➔    longleftarrow
+Longleftarrow         ➔    leftarrow
+rar                   ➔    \rightarrow
+rightarrow            ➔    longrightarrow
+longrightarrow        ➔    rightarrow
+Rar                   ➔    \RiGhtarrow
+Rightarrow            ➔    longrightarrow
+Longrightarrow        ➔    rightarrow
+lr                    ➔    \leftrightarrow
+Lr                    ➔    \LefTrightarrow
+iff                   ➔    \Leftrightarrow
+Leftrightarrow        ➔    longleftrightarrow
+LongleftrightaRrow    ➔    leftrightarrow
+up                    ➔    \uparrow
+do                    ➔    \downarrow
+
+it                    ➔    \mathit{$1}$0
+bf                    ➔    \mathbf{$1}$0
+bb                    ➔    \mathbb{$1}$0
+rm                    ➔    \mathrm{$1}$0
+sf                    ➔    \mathsf{$1}$0
+cal                   ➔    \mathcal
+mathcal               ➔    mathcal{$1}$0
+
+lp                    ➔    \left( $1 \right) $0
+lb                    ➔    \left[ $1 \right] $0
+lbr                   ➔    \left{ $0 \right}
+fr                    ➔    \frac
+fra                   ➔    \frac{$1}{$2}$0
+stack                 ➔    \stackrel{$1}{$2}$0
+
+sp                    ➔    \begin{split}\n$0\n\end{split}\n
+```
 
 
 
 
+### Scope: "text.tex.latex"
 
-### Enviroment: text.tex.latex
+```raw
+it                    ➔    \textit{$1}$0
+bf                    ➔    \textbf{$1}$0
+em                    ➔    \emph{$1}$0
+tt                    ➔    \texttt{$1}$0
+un                    ➔    \underline{$1}$0
 
-    it            ➔   \textit{•}•
-    bf            ➔   \textbf{•}•
-    em            ➔   \emph{•}•
-    tt            ➔   \texttt{•}•
-    un            ➔   \underline{•}•
+bs                    ➔    \bigskip
+ms                    ➔    \medskip
+ss                    ➔    \smallskip
 
-    bs            ➔   \bigskip
-    ms            ➔   \medskip
-    ss            ➔   \smallskip
+use                   ➔    \usepackage
 
-    use           ➔   \usepackage
+beq                   ➔    \[\n$0\n\]
+beqn                  ➔    \begin{equation}\n$0\n\end{equation}\n
+bga                   ➔    \begin{gather*}\n$0\n\end{gather*}\n
+bgan                  ➔    \begin{gather}\n$0\n\end{gather}\n
+bal                   ➔    \begin{align*}\n$0\n\end{align*}\n
+baln                  ➔    \begin{align}\n$0\n\end{align}\n
+baa                   ➔    \begin{alignat*}\n$0\n\end{alignat*}\n
+baan                  ➔    \begin{alignat}\n$0\n\end{alignat}\n
+bfl                   ➔    \begin{flalign*}\n$0\n\end{flalign*}\n
+bfln                  ➔    \begin{flalign}\n$0\n\end{flalign}\n
+bml                   ➔    \begin{multiline*}\n$0\n\end{multiline*}\n
+bmln                  ➔    \begin{multiline}\n$0\n\end{multiline}\n
 
-    i             ➔   \item
-    bit           ➔   \begin{itemize}
-                           \item •
-                       \end{itemize}
-
-    ben           ➔   \begin{enumerate}
-                            \item •
-                       \end{enumerate}
+bit                   ➔    \begin{itemize}\n\t\item $1 \n\end{itemize}\n
+ben                   ➔    \begin{enumerate}\n\t\item $1 \n\end{enumerate}\n
+i                     ➔    \item
+```
