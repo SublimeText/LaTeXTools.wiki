@@ -115,39 +115,70 @@ fr                    ➔    \frac
 fra                   ➔    \frac{$1}{$2}$0
 stack                 ➔    \stackrel{$1}{$2}$0
 
-sp                    ➔    \begin{split}\n$0\n\end{split}\n
+sp                    ➔    \begin{split}
+                           $0
+                           \end{split}
 ```
 
 
 ### Scope: "text.tex.latex"
 
 ```raw
-it                    ➔    \textit{$1}$0
-bf                    ➔    \textbf{$1}$0
-em                    ➔    \emph{$1}$0
-tt                    ➔    \texttt{$1}$0
-un                    ➔    \underline{$1}$0
+beq                   ➔    \[
+                           $0
+                           \]
+beqn                  ➔    \begin{equation}
+                           $0
+                           \end{equation}
+                           
+bga                   ➔    \begin{gather*}
+                           $0
+                           \end{gather*}
+                           
+bgan                  ➔    \begin{gather}
+                           $0
+                           \end{gather}
+                           
+bal                   ➔    \begin{align*}
+                           $0
+                           \end{align*}
+                           
+baln                  ➔    \begin{align}
+                           $0
+                           \end{align}
+                           
+baa                   ➔    \begin{alignat*}
+                           $0
+                           \end{alignat*}
+                           
+baan                  ➔    \begin{alignat}
+                           $0
+                           \end{alignat}
+                           
+bfl                   ➔    \begin{flalign*}
+                           $0
+                           \end{flalign*}
+                           
+bfln                  ➔    \begin{flalign}
+                           $0
+                           \end{flalign}
+                           
+bml                   ➔    \begin{multiline*}
+                           $0
+                           \end{multiline*}
+                           
+bmln                  ➔    \begin{multiline}
+                           $0
+                           \end{multiline}
+                           
 
-bs                    ➔    \bigskip
-ms                    ➔    \medskip
-ss                    ➔    \smallskip
-
-use                   ➔    \usepackage
-
-beq                   ➔    \[\n$0\n\]
-beqn                  ➔    \begin{equation}\n$0\n\end{equation}\n
-bga                   ➔    \begin{gather*}\n$0\n\end{gather*}\n
-bgan                  ➔    \begin{gather}\n$0\n\end{gather}\n
-bal                   ➔    \begin{align*}\n$0\n\end{align*}\n
-baln                  ➔    \begin{align}\n$0\n\end{align}\n
-baa                   ➔    \begin{alignat*}\n$0\n\end{alignat*}\n
-baan                  ➔    \begin{alignat}\n$0\n\end{alignat}\n
-bfl                   ➔    \begin{flalign*}\n$0\n\end{flalign*}\n
-bfln                  ➔    \begin{flalign}\n$0\n\end{flalign}\n
-bml                   ➔    \begin{multiline*}\n$0\n\end{multiline*}\n
-bmln                  ➔    \begin{multiline}\n$0\n\end{multiline}\n
-
-bit                   ➔    \begin{itemize}\n\t\item $1 \n\end{itemize}\n
-ben                   ➔    \begin{enumerate}\n\t\item $1 \n\end{enumerate}\n
+bit                   ➔    \begin{itemize}
+                           \t\item $1 
+                           \end{itemize}
+                           
+ben                   ➔    \begin{enumerate}
+                           \t\item $1 
+                           \end{enumerate}
+                           
 i                     ➔    \item
 ```
