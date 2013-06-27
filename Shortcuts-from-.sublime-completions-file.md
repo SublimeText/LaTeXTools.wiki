@@ -33,16 +33,16 @@ c                     ➔    \chi
 y                     ➔    \psi
 w                     ➔    \omega
 v                     ➔    \digamma
-G                     ➔    \GammA
-D                     ➔    \DeltA
-Q                     ➔    \ThetA
+G                     ➔    \Gamma
+D                     ➔    \Delta
+Q                     ➔    \Theta
 L                     ➔    \LambDa
 X                     ➔    \Xi
 P                     ➔    \Pi
-S                     ➔    \SigmA
+S                     ➔    \Sigma
 F                     ➔    \Phi
 Y                     ➔    \Psi
-W                     ➔    \OmegA
+W                     ➔    \Omega
 
 0                     ➔    \emptyset
 V                     ➔    \foraLl
