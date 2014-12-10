@@ -2,7 +2,7 @@
 
 *(Note that there is also one for beamer which is not included here – if you use beamer, have a look at the file `Beamer.sublime-completions` located in your LaTeXTools directory).*
 
-Some of theese commands is also put into a PDF through LaTeX. Find them here: [LaTeXTools-key-completions-tex](https://github.com/AllanHansen/LaTeXTools-key-completions-tex).
+Some of these commands is also put into a PDF through LaTeX. Find them here: [LaTeXTools-key-completions-tex](https://github.com/AllanHansen/LaTeXTools-key-completions-tex).
 
 ### Scope: "string.other.math.tex, string.other.math.latex, string.other.math.block.environment.latex"
 
