@@ -286,11 +286,19 @@ Assuming you are on OS X, you might use something like this to run biber instead
 
 LaTeXTools Expects
 
- * That everything yielded from a builder will be a tuple consisting of a command to run and a message to display. The command can be anything that can be passed to `subprocess.Popen()`, that is, either an argument list or a string. If the command is an empty string (`""`) or `None`, LaTeXTools will assume that your builder is finished. The message should either be a string or `None`.
+ * That everything yielded from a builder will be a tuple consisting of a command to run and a message to display. The command can be either an argument list or a string or a `subprocess.Popen` object. If the command is an empty string (`""`) or `None`, LaTeXTools will assume that your builder is finished. The message should either be a string or `None`.
  * That the final output of the builder will be a PDF document in the same directory as the main file and named $main_file.pdf. So, if the main file is my_amazing_document.tex, the output should be my_amazing_document.pdf.
  * That the LaTeX log will be available in the same directory as the main file and named $main_file.log. So, if the main file is my_amazing_document.tex, the log file should be my_amazing_document.log.
 
 If you don't adhere to these expectations, it is likely to cause errors or breakage of certain features.
+
+### Running PDFLaTeX and friends
+
+For the most part, subject to the above caveats, you are free to run `pdflatex` and other commands as you'd like. However, there are a couple of other considerations to be aware of:
+
+ * These commands will be run in a non-interactive environment. Therefore, it is a good idea to ensure that LaTeX is run with either `-interaction=nonstopmode` or `-interaction=batchmode` set, as otherwise the process will hang on an error.
+ * Forward search requires a `.synctex.gz`, which contains mappings between line and column numbers and positions in the PDF file. If you want forward-search to function, you should ensure that LaTeX is run with `-synctex=1` (or some other non-zero number).
+ * The error reports that LaTeXTools generates are only as good as the data it can extract from the log. The data is more useful with `-file-line-error` is enabled. This is the default on most TeX installs, but if you have changed it, you may want to pass `-file-line-error` to your invocation of LaTeX.
 
 ### Threading, the Sublime API, and Settings
 
