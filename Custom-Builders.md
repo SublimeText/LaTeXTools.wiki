@@ -24,6 +24,7 @@ class ReallySimpleBuilder(PdfBuilder):
     # for now, we are ignoring all of the arguments passed to the builder
     def __init__(self, *args):
         # call the __init__ method of PdfBuilder
+        # this does some basic initialization, which we'll discuss in more detail later
         super(ReallySimpleBuilder, self).__init__(*args)
         
         # now we do the initialization for this builder
@@ -324,7 +325,7 @@ class MikbibBuilder(PdfBuilder):
         # MiKTeX is Windows-specific, so it doesn't make sense to try to run it
         # on a non-Windows PC
         if sublime.platform() != 'windows':
-            yield(None, "The MiKTeX Bibliography Builder can only be used on Windows")
+            yield("", "The MiKTeX Bibliography Builder can only be used on Windows")
             return
 
         # we create this startupinfo object to ensure that the Windows
