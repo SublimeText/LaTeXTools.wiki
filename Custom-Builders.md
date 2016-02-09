@@ -201,7 +201,7 @@ To use this builder, save it to a file called `"bibTeXBuilder.py"` and change th
 
 The following sections deal with more advanced concepts in creating builders or with features that need careful handling for one reason or another.
 
-### Allowing the user to set Options
+### Allowing the user to set options
 
 Sometimes having a static series of commands to build a document is not enough and you'd want to give the user an opportunity to, for example, tell the builder what command to run to generate a bibliography. LaTeXTools provides your builder with access to the settings in the `build_settings` block of your LaTeXTools preferences through the variable `self.builder_settings`. Note that when allowing the use of settings it is important to verify that values you get make sense and that if no value is supplied, you provide a sane default.
 
@@ -279,6 +279,91 @@ Assuming you are on OS X, you might use something like this to run biber instead
 ```
 
 **Important** Notice that all interaction with the settings occurred in builder's `__init__()` function. This is to ensure that the builder works on ST2 as well as ST3. For more on this, see the caveats below.
+
+### Passing [`Popen`](https://docs.python.org/2/library/subprocess.html#popen-objects) Objects
+
+With [v3.6.2](https://github.com/SublimeText/LaTeXTools/tree/v3.6.2), the main execution loop has been modified to support accepting not only strings and lists as we have seen above, but also to allow a builder to yield `Popen` objects as well. This might be useful if you need more fine-grained control over the exact way a command is executed, perhaps using a custom environment or using the user's shell. For the most part, it is recommended that you avoid creating custom `Popen` objects unless you cannot get the standard tools to do what you need.
+
+In principle, using `Popen` objects is pretty much the same as using strings or lists of commands, you simply yield them, and LaTeXTools allows them to run before returning to your code. However, some caveats must be observed.
+
+**Caveats:**
+
+* It is important to ensure that your `Popen` objects are always created with `stdout` set to `subprocess.PIPE`. Otherwise, you will not get any output to respond to. It is recommended that you set `stderr` to `subprocess.STDOUT` so that you also get any error output.
+
+* On OS X and Linux, it is important to set the `preexec_fn` to `os.setsid`. Otherwise, your builder could fail to kill any spawned or forked processes that are started as part of the build.
+
+* If you override the `env`, please be sure that you properly copy the `PATH` variable from `os.environ` to your new environment, especially on OS X or otherwise take account of the user's configured `texpath` setting. Otherwise, your builder may be unable to find LaTeX and friends. This is especially true on more recent versions of OS X.
+
+* In addition to the above, please make sure you have read through and understood the other caveats in the [**Caveats**](#caveats) section of this document.
+
+An example where this could be helpful is in selecting the bibliography engine to run using the MiKTeX-only command [`texify`](http://docs.miktex.org/manual/texify.html). As the [documentation](http://docs.miktex.org/manual/texify.html#id590926) states, the bibliography processing program can be selected by setting the `%BIBTEX%` environment variable. Expanding on our previous example, here is a builder that uses `texify` to run a standard latex build with the bibliography processor selected by a user-configurable option:
+
+```python
+from pdfBuilder import PdfBuilder
+
+import copy
+import os
+import sublime
+# we need to import subprocess as we will be creating one of our own
+import subprocess
+
+
+class MikbibBuilder(PdfBuilder):
+    def __init__(self, *args):
+        super(BibBuilder, self).__init__(*args)
+        
+        # now we do the initialization for this builder
+        self.name = "MiKTeX Bibliography Builder"
+
+        self.bibtex = self.builder_settings.get(
+            sublime.platform(), {}).get('bibtex') or 'bibtex'
+
+    def commands(self):
+        self.display("\n\nMiKTeX BibliographyBuilder: ")
+
+        # MiKTeX is Windows-specific, so it doesn't make sense to try to run it
+        # on a non-Windows PC
+        if sublime.platform() != 'windows':
+            yield(None, "The MiKTeX Bibliography Builder can only be used on Windows")
+            return
+
+        # we create this startupinfo object to ensure that the Windows
+        # console does not come up
+        startupinfo = subprocess.STARTUPINFO()
+        startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+
+        # now we construct the environment
+        # first creating a copy of the current environment
+        env = copy.copy(os.environ)
+        # then setting the %BIBTEX% variable to the user-configured setting
+        env['BIBTEX'] = self.bibtex
+        # note that LaTeXTools ensures that the %PATH% contains the texpath
+        # by default
+
+        # here we construct our Popen object
+        p = subprocess.Popen(
+            ['texify', '-b', '-p', '--texoption="--synctex=1"'],
+            # here we use the startupinfo object created above
+            startupinfo=startupinfo,
+            # we redirect any output to stderr to stdout
+            stderr=subprocess.STDOUT,
+            # ensure that the output to stdout is available to LaTeXTools
+            stdout=subprocess.PIPE,
+            # finally, we pass in the environment that should be used
+            # including our modified %BIBTEX% value
+            env=env
+        )
+
+        # now we yield the Popen object to LaTeXTools to be run
+        yield(p, "Running texify...")
+
+        # here control has returned to the builder from LaTeXTools
+        self.display("done.\n")
+        # because texify runs the whole pdflatex, bibtex, pdflatex, pdflatex
+        # cycle, we don't need to do anything else.
+```
+
+To use this builder, save it to a file called `"mikbibBuilder.py"` and change the `"builder"` setting to `"mikbib"`. You should be able to change what command gets run when a bibliography is needed by changing the `"bibtex"` setting in `"builder_settings"` as with the previous builder.
 
 ## Caveats
 
