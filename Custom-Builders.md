@@ -6,7 +6,7 @@ Since the release on March 13, 2014 ([v3.1.0](https://github.com/SublimeText/LaT
 
 LaTeXTools comes packaged with a small sample builder to demonstrate the basics of the builder system, called [`SimpleBuilder`](https://github.com/SublimeText/LaTeXTools/blob/master/builders/simpleBuilder.py) which can be used as a reference for what builders can do.
 
-Note that if you are interested in creating your own builder, please pay attention to the **Caveats** section below.
+Note that if you are interested in creating your own builder, please pay attention to the [Caveats](#caveats) section below.
 
 ## The Basics
 
