@@ -219,11 +219,13 @@ PDFLATEX = ["pdflatex", "-interaction=nonstopmode", "-synctex=1"]
 # depend on settings that can only be known when our builder is initialized
 
 CITATIONS_REGEX = re.compile(r"Warning: Citation `.+' on page \d+ undefined")
+# BibLaTeX outputs a different message from BibTeX, so we must catch that too
+BIBLATEX_REGEX = re.compile(r"Package biblatex Warning: Please \(re\)run \S*")
 
 class BibBuilder(PdfBuilder):
     def __init__(self, *args):
         super(BibBuilder, self).__init__(*args)
-        
+
         # now we do the initialization for this builder
         self.name = "Bibliography Builder"
 
@@ -246,8 +248,8 @@ class BibBuilder(PdfBuilder):
         # here control has returned to the builder from LaTeXTools
         self.display("done.\n")
 
-        # and now we check the output to see if bibtex needs to be run
-        if CITATIONS_REGEX.search(self.out):
+        # and now we check the output to see if bibtex / biber needs to be run
+        if CITATIONS_REGEX.search(self.out) or BIBLATEX_REGEX.search(self.out):
             # if a matching bit of text is found, we need to run the configured
             # bibtex command
             # note that we wrap this value in a list to ensure that a list is
