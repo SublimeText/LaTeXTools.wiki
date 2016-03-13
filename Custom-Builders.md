@@ -386,7 +386,6 @@ For the most part, subject to the above caveats, you are free to run `pdflatex` 
 
  * These commands will be run in a non-interactive environment. Therefore, it is a good idea to ensure that LaTeX is run with either `-interaction=nonstopmode` or `-interaction=batchmode` set, as otherwise the process will hang on an error.
  * Forward search requires a `.synctex.gz`, which contains mappings between line and column numbers and positions in the PDF file. If you want forward-search to function, you should ensure that LaTeX is run with `-synctex=1` (or some other non-zero number).
- * The error reports that LaTeXTools generates are only as good as the data it can extract from the log. The data is more useful with `-file-line-error` is enabled. This is the default on most TeX installs, but if you have changed it, you may want to pass `-file-line-error` to your invocation of LaTeX.
 
 ### Threading, the Sublime API, and Settings
 
