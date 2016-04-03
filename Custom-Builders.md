@@ -119,7 +119,7 @@ class BasicBuilder(PdfBuilder):
         self.display("done.\n")
 ```
 
-To use this, save it to a file called `"basicBuilder.py"` then change your `"builder"` setting to `"basic"`. When you compile a document, you should see the following output:
+To use this, save it to a file called `"rudimentaryBuilder.py"` then change your `"builder"` setting to `"rudimentary"`. When you compile a document, you should see the following output:
 ```
 [Compiling ...]
 
