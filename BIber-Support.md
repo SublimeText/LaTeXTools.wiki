@@ -6,6 +6,10 @@ For the most part, `biber` is supported and should work out of the box. This is 
 
 Here's a run-down of the various ways that `biber` can be used with LaTeXTools on Windows.
 
+### Use the `basic` builder
+
+In [v3.8.0](https://github.com/SublimeText/LaTeXTools/releases/tag/v3.8.0), a `basic` builder was added that is similar to the `simple` builder, but natively supports `biber`. You can use this builder by changing your `builder` setting to `basic`. This is probably the simplest way to add support for `biber` on MiKTeX, but note that it is not as feature-rich as `latexmk` and lacks `texify`'s support for `makeindex`.
+
 ### Install `latexmk` and use the traditional builder
 
 As stated above, unlike `texify`, `latexmk` knows about `biber` and will execute `biber` when it finds the appropriate output in the log file. Although `latexmk` is not installed as part of the default MiKTeX suite, it is available as a package and can be installed in the usual ways either using [`mpm --install`](http://docs.miktex.org/2.9/manual/mpm.html) from the command prompt or using [the package manager](http://docs.miktex.org/2.9/manual/pkgmgt.html).
