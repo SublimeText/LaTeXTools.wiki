@@ -188,3 +188,27 @@ ben                   ➔    \begin{enumerate}
                            
 i                     ➔    \item
 ```
+
+## Userbase completion suggestions
+This is a compilation of completions I found useful. 
+fig                   ➔   \begin{figure}[h]
+                           	\centering
+                           	\includegraphics[width=\textwidth]$0
+                           	\caption{}
+                           	\label{fig:}
+                           \end{figure}
+fc                   ➔    \fref{chap:$0}
+fs                   ➔    \fref{sec:$0}
+ff                   ➔    \fref{fig:$0}
+ft                   ➔    \fref{tab:$0}
+lc                   ➔    \label{chap:$0}
+ls                   ➔    \label{sec:$0}
+lf                   ➔    \label{fig:$0}
+lt                   ➔    \label{tab:$0}
+tabular                   ➔    \begin{table}[h]
+                           	\centering
+                           	\begin{tabular}{$0}
+                           	\end{tabular}
+                           	\caption{}
+                           	\label{tab:}
+                           \end{table}
