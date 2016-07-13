@@ -191,6 +191,7 @@ i                     ➔    \item
 
 ## Userbase completion suggestions
 This is a compilation of completions I found useful. 
+```raw
 fig                   ➔   \begin{figure}[h]
                            	\centering
                            	\includegraphics[width=\textwidth]$0
@@ -212,3 +213,4 @@ tabular                   ➔    \begin{table}[h]
                            	\caption{}
                            	\label{tab:}
                            \end{table}
+```
