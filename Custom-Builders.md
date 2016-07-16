@@ -51,7 +51,7 @@ class ReallySimpleBuilder(PdfBuilder):
         yield ("", None)
 ```
 
-To use this, save it to a file called `"reallySimpleBuilder.py"` in your Sublime Text `User` package (you can find this folder by selecting **Preferences|Browse Packages...** or running the **Preferences: Browse Packages** command). Then, in your LaTeXTools preferences, change the `"builder"` setting to `"reallySimple"` and change the `"builder_path"` setting to `"User"`. Try compiling a document. You should see the following:
+To use this, save it to a file called `"reallySimpleBuilder.py"` in a subfolder of your Sublime Text `User` package (you can find this folder by selecting **Preferences|Browse Packages...** or running the **Preferences: Browse Packages** command). Call the subfolder "LaTeXTools Builders" (the name doesn't matter). Then, in your LaTeXTools preferences, change the `"builder"` setting to `"reallySimple"` and change the `"builder_path"` setting to `"User/LaTeXTools Builders"`. Try compiling a document. You should see the following:
 ```
 [Compiling ...]
 
