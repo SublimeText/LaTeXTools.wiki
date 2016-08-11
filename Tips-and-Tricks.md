@@ -43,3 +43,36 @@ If you additionally install [MultiEditUtils](https://github.com/philippotto/Subl
         ]
     },
 ```
+
+## Change color scheme
+
+Sublime Text is mainly used and designed for programming languages and some highlighting may not be optimal for LaTeX.
+This section contains improvements in the color scheme.
+You can use [PackageResourceViewer](https://github.com/skuroda/PackageResourceViewer) to edit the color scheme.
+It is a `*.tmTheme` file with xml content.
+
+### Highlight inside math environments
+
+Sublime Text releases a new syntax file in build `3119`.
+This file removes the highlighting of math environments as strings, because that hat several disadvantages.
+If you nonetheless want to highlight math environments the recommended way is to use the scope `variable.other.math.tex`.
+Therefore add
+
+``` xml
+        <dict>
+            <key>name</key>
+            <string>LaTeX: Math Variable</string>
+            <key>scope</key>
+            <string>variable.other.math.tex</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#e6db74</string>
+            </dict>
+        </dict>
+```
+
+at a reasonable position in the color scheme.
+Change the foreground to your preferred color.
+*(Use `meta.environment.math` to change the background color.)*
+If you don't use the default color scheme, you could create a [pull request](https://help.github.com/articles/using-pull-requests/) at the color scheme.
