@@ -1,12 +1,14 @@
-# Tips and Tricks
+This page is meant to collect tips and tricks to improve your LaTeX work-flow.
+*Feel free to add you own tips.*
 
-This page is meant to collect tips and tricks to improve your LaTeX work-flow. *Feel free to add you own tips.*
+# Change environment and restore selection
 
-## Change environment and restore selection
+LaTeXTools adds a function to change the current environment bound to the keybinding `C-l, C-Shift-n`.
+This sets the selection to the surrounding environment, but you can not restore the cursor position.
 
-LaTeXTools adds a function to change the current environment bound to the keybinding `C-l, C-Shift-n`. This sets the selection to the surrounding environment, but you can not restore the cursor position.
-
-If you additionally install [MultiEditUtils](https://github.com/philippotto/Sublime-MultiEditUtils) and [ChainOfCommand](https://github.com/jisaacks/ChainOfCommand) you can add the following to your keymap (adapt keys for OSX). Then you can press `C-l, C-Shift-n` to change the environment. Afterwards just press escape and the previous selection will be restored.
+If you additionally install [MultiEditUtils](https://github.com/philippotto/Sublime-MultiEditUtils) and [ChainOfCommand](https://github.com/jisaacks/ChainOfCommand) you can add the following to your keymap (adapt keys for OSX).
+Then you can press `C-l, C-Shift-n` to change the environment.
+Afterwards just press escape and the previous selection will be restored.
 
 ![Demonstration](img/change_environment_demo.gif)
 
@@ -44,14 +46,14 @@ If you additionally install [MultiEditUtils](https://github.com/philippotto/Subl
     },
 ```
 
-## Change color scheme
+# Change color scheme
 
 Sublime Text is mainly used and designed for programming languages and some highlighting may not be optimal for LaTeX.
 This section contains improvements in the color scheme.
 You can use [PackageResourceViewer](https://github.com/skuroda/PackageResourceViewer) to edit the color scheme.
 It is a `*.tmTheme` file with xml content.
 
-### Highlight inside math environments
+# Highlight inside math environments
 
 Sublime Text releases a new syntax file in build `3119`.
 This file removes the highlighting of math environments as strings, because that hat several disadvantages.
