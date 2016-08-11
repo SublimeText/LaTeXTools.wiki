@@ -1,4 +1,4 @@
-- [Home](Home.md)
+- [Home](Home)
 - [Completions file](Shortcuts-from-.sublime-completions-file.md)
 - Builders
   + [Custom Builders](BIber-Support.md)
