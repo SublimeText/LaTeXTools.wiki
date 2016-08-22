@@ -1,5 +1,7 @@
 # Biber Support
 
+[`biber`](http://biblatex-biber.sourceforge.net/) is a program designed to replace `bibtex` when working with `biblatex`. If you do not specify a `backend` option when using `biblatex`, it will default to using `biber`. `biber` is invoked by the LaTeXTools builder to process your `bib` file into data LaTeX can use directly.
+
 For the most part, `biber` is supported and should work out of the box. This is because `latexmk` does a good job of detecting when `biber` (as opposed to `bibtex`) needs to be run and running it. Unfortunately, there is one major scenario where `biber` support is a little more rocky: when using MiKTeX. By default, when using MiKTeX, LaTeXTools will run MiKTeX's compiler driver, [`texify`](http://docs.miktex.org/manual/texifying.html). `texify`, though offering intelligent handling of a number of different scenarios, doesn't know about `biber` or make any attempt to run `biber` unless explicitly told to [via the `%BIBTEX%` environment variable](http://docs.miktex.org/manual/texify.html). Fortunately, there are a range of ways available to work around this.
 
 ## Solutions
