@@ -329,6 +329,22 @@ Assuming you are on OS X, you might use something like this to run biber instead
 
 **Important** Notice that all interaction with the settings occurred in builder's `__init__()` function. This is to ensure that the builder works on ST2 as well as ST3. For more on this, see the section on [Interacting with the Sublime API](#interacting-with-the-sublime-api) below.
 
+### Working with Output and Auxiliary Directories
+
+Starting with [v3.8.0](https://github.com/SublimeText/LaTeXTools/tree/v3.8.0) (released June 18, 2016), LaTeXTools provides support for the `--output-directory`, `--aux-directory` and `--jobname` parameters for `pdflatex` and friends. The selected values of these options are exposed as simple variables to the builder:
+
+|Variable|Description|
+|-----------------|------------------------------------------------------------|
+|`self.output_directory`|the output directory to use|
+|`self.aux_directory`|the auxiliary directory to use|
+|`self.jobname`|the jobname to use|
+
+The can be passed on to the underlying build engine using the appropriate flags, [as is done in the built-in `basic` builder](https://github.com/SublimeText/LaTeXTools/blob/427b6fb2d0a731787c9cef60514c4279b47cdc02/builders/basicBuilder.py#L75). But note that there are some caveats:
+
+1. If unset, any of these values will be set to the Python value of `None`. If they are `None` the option should not be passed to `pdflatex` as it will cause an error.
+
+1. Your builder will need to make the `output_directory` and `aux_directory` if they do not exist. More importantly, it will need to make any subdirectories for files from subdirectories that are input using the `\include` command. This is because `\include` opens a per-file `.aux` file with the same directory structure in the output directory. If you are wrapping another LaTeX build tool, it may already handle this, but if you are using `pdflatex` and friends directly, they do not handle this.
+
 ### Passing [`Popen`](https://docs.python.org/2/library/subprocess.html#popen-objects) Objects
 
 With [v3.6.2](https://github.com/SublimeText/LaTeXTools/tree/v3.6.2) (released January 18, 2016), the main execution loop has been modified to support accepting not only strings and lists as we have seen above, but also to allow a builder to yield `Popen` objects as well. This might be useful if you need more fine-grained control over the exact way a command is executed, perhaps using a custom environment or using the user's shell. For the most part, it is recommended that you avoid creating custom `Popen` objects unless you cannot get the standard tools to do what you need.
