@@ -18,7 +18,7 @@ As stated above, unlike `texify`, `latexmk` knows about `biber` and will execute
 
 After installing `latexmk`, you will need to "fool" LaTeXTools into using it by changing the `distro` setting in your **LaTeXTools.sublime-settings** file. To do this, find the `"windows"` section and then the `"distro"` key underneath it. Change the value of this from `"miktex"` (or `""`) to `"texlive"`. Now, the traditional builder will run using `latexmk` instead of `texify` and `biber` should be run automatically. Note that this should not have any adverse effects on MiKTeX-specific features like installing packages on-the-fly.
 
-### Running MiKTeX using the `%BIBER%` environment variable
+### Running MiKTeX using the `%BIBTEX%` environment variable
 
 As noted above, `texify` can be made to work with `biber` by setting or changing the value of the `%BIBTEX%` environment variable to `biber` (the default value is `bibtex`). There are two possible approaches to doing this.
 
