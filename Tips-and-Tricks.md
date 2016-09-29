@@ -69,7 +69,7 @@ Therefore add
             <key>settings</key>
             <dict>
                 <key>foreground</key>
-                <string>#e6db74</string>
+                <string>#ffff00</string>
             </dict>
         </dict>
 ```
