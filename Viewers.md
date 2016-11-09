@@ -1,15 +1,17 @@
 This page is meant to collect some guidelines about custom viewers set-up. *Feel free to add you own tips.*
 # qpdfview
-qpdfview is avaiable [here](https://launchpad.net/qpdfview). It can be integrated with LaTexTools with a couple of triks.
+qpdfview is available [here](https://launchpad.net/qpdfview). It can be integrated with LaTeXTools as a custom viewer.
 
 ### Forward Search
-Open the settings from the menu via **Preferences | Package Settings | LaTeXTools | Settings - User**
+Open the settings from the menu via **Preferences | Package Settings | LaTeXTools | Settings - User**, scroll to the Viewer Settings and change them to:
+
 ``` js
-    {
     "viewer": "command",
-       "linux" : {
-        "forward_sync_command":"qpdfview --unique $pdf_file#src:$src_file:$line:$col",
-        "view_command": "qpdfview --unique"
+    "viewer_settings": {
+        "linux" : {
+            "forward_sync_command": "qpdfview --unique $pdf_file#src:$src_file:$line:$col",
+            "view_command": "qpdfview --unique"
+        }
     },
 ```
 
