@@ -16,31 +16,13 @@ In [v3.8.0](https://github.com/SublimeText/LaTeXTools/releases/tag/v3.8.0), a `b
 
 As stated above, unlike `texify`, `latexmk` knows about `biber` and will execute `biber` when it finds the appropriate output in the log file. Although `latexmk` is not installed as part of the default MiKTeX suite, it is available as a package and can be installed in the usual ways either using [`mpm --install`](http://docs.miktex.org/2.9/manual/mpm.html) from the command prompt or using [the package manager](http://docs.miktex.org/2.9/manual/pkgmgt.html).
 
-After installing `latexmk`, you will need to "fool" LaTeXTools into using it by changing the `distro` setting in your **LaTeXTools.sublime-settings** file. To do this, find the `"windows"` section and then the `"distro"` key underneath it. Change the value of this from `"miktex"` (or `""`) to `"texlive"`. Now, the traditional builder will run using `latexmk` instead of `texify` and `biber` should be run automatically. Note that this should not have any adverse effects on MiKTeX-specific features like installing packages on-the-fly.
-
-### Running MiKTeX using the `%BIBTEX%` environment variable
-
-As noted above, `texify` can be made to work with `biber` by setting or changing the value of the `%BIBTEX%` environment variable to `biber` (the default value is `bibtex`). There are two possible approaches to doing this.
-
-#### LaTeXTools Solution
-
-LaTeXTools supports setting custom environment variables for the build environment via the settings. To do this, open your **LaTeXTools.sublime-settings** file and find the `"builder_settings"` key. In this block, find the `"windows"` key. Under the `"windows"` key create a new dictionary entry called `"env"` with one key, `"BIBTEX": "biber"` and save your file. It should look something like this:
+After installing `latexmk`, you will need to "fool" LaTeXTools into using it by changing the `command` setting in the `builder_settings` block of your **LaTeXTools.sublime-settings** file. To do this, find the `"builder_settings"` section and then add the following line within it:
 
 ```json
-"builder_settings" : {
-    "windows" : {
-        "env": {
-            "BIBTEX": "biber"
-        }
-    },
-},
+"command": "latexmk -cd -f -%E -interaction=nonstopmode -synctex=1"
 ```
 
-Alternatively, if you only want to run `biber` in one specific project, you could copy the above block into your `"settings"` block in your project file.
-
-#### Setting a system-wide environment variable
-
-If you really want to, you can set the `%BIBTEX%` environment variable system-wide. [This superuser.com](http://superuser.com/a/284351) answer has a good rundown of the ways to set environment variables on Windows versions up to 7 and [this question](http://superuser.com/questions/949560/how-do-i-set-system-environment-variables-in-windows-10) has a run-down of the variety of ways this can be done on 8 & 10. Basically, you need to create a new variable called `BIBTEX` with the value `biber`.
+Now, the traditional builder will run using `latexmk` instead of `texify` and `biber` should be run automatically.
 
 ### Use the script builder
 
