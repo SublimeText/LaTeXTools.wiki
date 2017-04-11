@@ -15,7 +15,7 @@ Open the settings from the menu via **Preferences | Package Settings | LaTeXTool
     },
 ```
 
-###Inverse Search
+### Inverse Search
 Open `~/.config/qpdfview/qpdfview.conf` with any text editor. At the `[documentView]` section, set the following variables (leaving others as they are):
 
 ```
