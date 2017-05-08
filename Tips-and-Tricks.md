@@ -65,7 +65,7 @@ Therefore add
             <key>name</key>
             <string>LaTeX: Math Variable</string>
             <key>scope</key>
-            <string>variable.other.math.tex</string>
+            <string>text.tex.latex variable.other.math</string>
             <key>settings</key>
             <dict>
                 <key>foreground</key>
