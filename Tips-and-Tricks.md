@@ -57,7 +57,7 @@ It is a `*.tmTheme` file with xml content.
 
 Sublime Text has released a new syntax file in build `3119`.
 This file removes the highlighting of math environments as strings, because that had several disadvantages.
-If you nonetheless want to highlight math environments the recommended way is to use the scope `variable.other.math.tex`.
+If you nonetheless want to highlight math environments the recommended way is to use the scope `text.tex.latex variable.other.math`.
 Therefore add
 
 ``` xml
