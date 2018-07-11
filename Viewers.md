@@ -21,7 +21,7 @@ Open `~/.config/qpdfview/qpdfview.conf` with any text editor. At the `[documentV
 ```
 autoRefresh=true
 highlightDuration=3000
-sourceEditor=subl %1:%2
+sourceEditor=subl "%1":%2
 ```
 
 `autoRefresh` guarantees refreshing after each compilation. `highlightDuration` set the duration of the temporary highlights in microseconds (e.g. 3000 are 3 seconds). As for inverse search, the only mandatory one is `sourceEditor`, where %1 is replaced by the absolute path of the TeX file, and %2 by line number.
