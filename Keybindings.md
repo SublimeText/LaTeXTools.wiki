@@ -6,6 +6,8 @@ This is a collection keybindings, which are useful to work with LaTeX, but are n
 
 You can copy them to your *Keybindings - User* file and use them. 
 
+Note that all User keybindings need to be wrapped in [ ], or there will be a parsing error.
+
 Here are the keybindings:
 
 ``` js
