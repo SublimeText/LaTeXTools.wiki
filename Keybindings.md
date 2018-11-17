@@ -50,7 +50,7 @@ Here are the keybindings:
         ]
     },
     // Auto-pair escaped parentheses
-    { "keys": ["["], "command": "insert_snippet", "args": {"contents": "($0\\\\)"}, "context":
+    { "keys": ["("], "command": "insert_snippet", "args": {"contents": "($0\\\\)"}, "context":
         [
             { "key": "setting.auto_match_enabled", "operator": "equal", "operand": true },
             { "key": "selection_empty", "operator": "equal", "operand": true, "match_all": true },
